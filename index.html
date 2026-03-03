@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulador Impositivo DGR Corrientes 2026 — Calculá el Impuesto sobre los Ingresos Brutos según la Ley Tarifaria 2026 y el Nomenclador NAES (RG 293/2025).">
+    <title>Simulador Impositivo DGR Corrientes 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+    <!-- Background gradient orbs -->
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__brand">
+                <div class="header__logo">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
+                        <path d="M12 14h16v2H12zm0 5h12v2H12zm0 5h14v2H12z" fill="white" opacity="0.9"/>
+                        <path d="M28 22l4 4-4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+                        <defs>
+                            <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40">
+                                <stop stop-color="#3B82F6"/>
+                                <stop offset="1" stop-color="#8B5CF6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="header__text">
+                    <h1 class="header__title">Simulador Impositivo DGR</h1>
+                    <p class="header__subtitle">Corrientes · Ley Tarifaria 2026 · NAES RG 293/2025</p>
+                </div>
+            </div>
+            <button class="header__reset" id="btn-reset" title="Nueva simulación">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                </svg>
+                <span>Nueva consulta</span>
+            </button>
+        </header>
+
+        <!-- Main Chat Area -->
+        <main class="chat" id="chat-area">
+            <div class="chat__messages" id="chat-messages">
+                <!-- Messages will be injected here -->
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <footer class="input-area" id="input-area">
+            <div class="input-area__container">
+                <div class="input-area__suggestions" id="suggestions-container" style="display:none;">
+                    <!-- Autocomplete suggestions -->
+                </div>
+                <div class="input-area__row">
+                    <input
+                        type="text"
+                        class="input-area__field"
+                        id="user-input"
+                        placeholder="Escribí tu rubro o actividad económica..."
+                        autocomplete="off"
+                    >
+                    <button class="input-area__send" id="btn-send" title="Enviar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <p class="input-area__hint" id="input-hint">Ingresá el rubro o actividad económica del contribuyente</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/naes-data.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/tax-engine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
